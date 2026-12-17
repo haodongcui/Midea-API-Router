@@ -1,0 +1,37 @@
+# Midea API Router 配置模板
+# 复制为 router-config.yml 后按需修改：
+#   cp router-config.example.yml router-config.yml
+# router-config.yml 已加入 .gitignore，不会被提交。
+# 优先级：命令行参数 > 环境变量 > router-config.yml > 默认值。
+
+server:
+  host: 127.0.0.1
+  port: 8787
+  # 监听非回环地址时取消注释，并设置足够强的网关访问密钥。
+  # gateway_key: replace-with-a-strong-key
+
+midea:
+  api_url: https://aimpapi.midea.com/t-aigc/aimp-deepseek-v4-flash/v1/chat/completions
+  model: deepseek_v4
+  aigc_user: your_mip_account
+  # 必填：美的 API Key，或改用下面的 api_key_file。
+  # api_key: mskv2-...
+  # api_key_file: /path/to/midea-api-key.txt
+
+  # 推理强度：none / low / high / xhigh / max
+  # reasoning_effort: high
+  # max_tokens: 4096
+  timeout_seconds: 300
+  connect_timeout_seconds: 15
+  expose_reasoning: true
+  trust_env: true
+  verify_tls: true
+  # tls_ca_file: /path/to/ca.pem
+
+  # extra_headers:
+  #   X-Team: your-team
+  # model_map:
+  #   deepseek-flash: deepseek_v4
+
+logging:
+  level: INFO

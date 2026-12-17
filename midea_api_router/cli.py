@@ -21,12 +21,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Expose Midea AIMP DeepSeek through Codex Responses and Claude Code Messages APIs."
     )
+    parser.add_argument(
+        "--config",
+        help="Path to router YAML config (default: router-config.yml)",
+    )
     parser.add_argument("--host", help="Listen address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, help="Listen port (default: 8787)")
     parser.add_argument("--api-url", help="Full Midea /chat/completions URL")
     parser.add_argument("--model", help="Default upstream Midea model id")
     parser.add_argument("--aigc-user", help="Midea account for the AIGC-USER header")
-    parser.add_argument("--api-key", help="Midea API key (prefer env or key file)")
+    parser.add_argument(
+        "--api-key",
+        help="Midea API key (prefer router-config.yml, env, or key file)",
+    )
     parser.add_argument(
         "--api-key-file", help="File containing the Midea API key or credential JSON"
     )

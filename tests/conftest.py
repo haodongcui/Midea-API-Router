@@ -9,11 +9,12 @@ from midea_api_router.config import RouterConfig
 
 
 @pytest.fixture(autouse=True)
-def isolate_config_environment(monkeypatch):
+def isolate_config_environment(monkeypatch, tmp_path):
     for name in list(os.environ):
         if name.startswith(("MIDEA_", "ROUTER_")):
             monkeypatch.delenv(name, raising=False)
-    monkeypatch.setattr(config_module, "load_dotenv", lambda *args, **kwargs: False)
+    monkeypatch.setattr(config_module, "PROJECT_ROOT", tmp_path)
+    monkeypatch.chdir(tmp_path)
 
 
 def make_config(**overrides) -> RouterConfig:

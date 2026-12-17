@@ -38,6 +38,7 @@ show_help() {
   ./stop-router.sh                  停止当前项目在后台运行的网关
 
 说明:
+  - 默认读取项目根目录 router-config.yml，可用 --config 指定其他 YAML 文件。
   - 未找到 uv 时会自动通过 pip 或官方脚本安装。
   - Python 依赖由 uv 安装到项目目录的 .venv。
   - 后台 PID 文件: .midea-router/midea-router.pid
@@ -248,7 +249,7 @@ ensure_dependencies() {
   if [ -f "$REQ_MARKER" ]; then
     saved_hash=$(cat "$REQ_MARKER" 2>/dev/null || true)
     if [ "$saved_hash" = "$requirements_hash" ] && \
-      "$VENV_PYTHON" -c 'import fastapi, httpx, uvicorn, dotenv' >/dev/null 2>&1; then
+      "$VENV_PYTHON" -c 'import fastapi, httpx, uvicorn, yaml' >/dev/null 2>&1; then
       info "Python 依赖已安装且 requirements.txt 未变化，跳过安装。"
       return 0
     fi
@@ -402,7 +403,7 @@ if [ -n "$running_pid" ]; then
 fi
 
 if ! config_summary=$("$VENV_PYTHON" -m midea_api_router "$@" --check); then
-  die "配置检查失败。请设置 MIDEA_API_KEY 和 MIDEA_AIGC_USER，或检查 .env 文件。"
+  die "配置检查失败。请配置 router-config.yml（可从 router-config.example.yml 复制），或设置 MIDEA_API_KEY 和 MIDEA_AIGC_USER。"
 fi
 
 PORT=$(printf '%s\n' "$config_summary" | "$VENV_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["port"])') \
