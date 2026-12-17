@@ -1,0 +1,14 @@
+# Codex CLI 参考配置：请手动复制到 ~/.codex/config.toml，启动脚本不会覆盖原配置。
+model = "deepseek-flash"
+model_reasoning_effort = "high"
+model_provider = "custom"
+approvals_reviewer = "user"
+
+[tui]
+screen_reader_detection_done = true
+
+[model_providers.custom]
+name = "Midea AIMP DeepSeek V4 Flash"
+base_url = "http://127.0.0.1:8787/v1"
+wire_api = "responses"
+experimental_bearer_token = "midea-local-router"
