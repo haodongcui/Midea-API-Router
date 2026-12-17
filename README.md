@@ -22,7 +22,7 @@ Claude Code ── Messages API ─┘       │
 
 ## 快速启动（新机器一键安装）
 
-### 1. 配置 router-config.yml
+### 1. 配置 config.yml
 
 美的接口需要两个值：
 
@@ -32,10 +32,10 @@ Claude Code ── Messages API ─┘       │
 项目使用可见的 YAML 配置文件，推荐从模板创建本地配置：
 
 ```bash
-cp router-config.example.yml router-config.yml
+cp config.example.yml config.yml
 ```
 
-然后编辑 `router-config.yml`，至少填写 `midea.aigc_user` 和 `midea.api_key`。`router-config.yml` 已加入 `.gitignore`，不会被提交到版本库：
+然后编辑 `config.yml`，至少填写 `midea.aigc_user` 和 `midea.api_key`。`config.yml` 已加入 `.gitignore`，不会被提交到版本库：
 
 ```yaml
 server:
@@ -49,7 +49,7 @@ midea:
   api_key: mskv2-...
 ```
 
-完整字段和默认值见 `router-config.example.yml`。也可以把 Key 放进单独文件，然后在 `router-config.yml` 中设置 `midea.api_key_file`。该文件可以是单行 Key，或：
+完整字段和默认值见 `config.example.yml`。也可以把 Key 放进单独文件，然后在 `config.yml` 中设置 `midea.api_key_file`。该文件可以是单行 Key，或：
 
 ```json
 {"api_key": "mskv2-...", "aigc_user": "your_mip_account"}
@@ -62,7 +62,7 @@ export MIDEA_AIGC_USER="your_mip_account"
 export MIDEA_API_KEY="mskv2-..."
 ```
 
-配置优先级从高到低为：命令行参数 > 环境变量 > `router-config.yml` > 默认值。
+配置优先级从高到低为：命令行参数 > 环境变量 > `config.yml` > 默认值。
 
 ### 2. 一键安装依赖并在后台启动
 
@@ -78,10 +78,10 @@ chmod +x start-router.sh stop-router.sh
 ./start-router.sh
 ```
 
-脚本默认读取项目根目录的 `router-config.yml`。如需使用其他配置文件，可指定 `--config` 或设置 `MIDEA_ROUTER_CONFIG`：
+脚本默认读取项目根目录的 `config.yml`。如需使用其他配置文件，可指定 `--config` 或设置 `MIDEA_ROUTER_CONFIG`：
 
 ```bash
-./start-router.sh --config /path/to/router-config.yml
+./start-router.sh --config /path/to/config.yml
 ```
 
 脚本会自动完成以下步骤，缺少什么就安装什么，已经满足就跳过：
@@ -129,7 +129,7 @@ tail -f .midea-router/midea-router.log
 ./start-router.sh --foreground     # 前台运行，便于调试或交给 systemd 管理
 ./start-router.sh --check          # 只检查配置，不启动服务
 ./start-router.sh --probe          # 发送一次真实美的接口探测请求
-./start-router.sh --config /path/to/router-config.yml  # 指定 YAML 配置文件
+./start-router.sh --config /path/to/config.yml  # 指定 YAML 配置文件
 ./start-router.sh --port 9000      # 其他网关参数会原样传递给 midea_api_router
 ```
 
@@ -169,11 +169,11 @@ claude
 
 ## 常用配置
 
-默认读取项目根目录的 `router-config.yml`，也可以用 `--config` 或 `MIDEA_ROUTER_CONFIG` 指定其他 YAML 文件。优先级为：命令行参数 > 环境变量 > `router-config.yml` > 默认值。
+默认读取项目根目录的 `config.yml`，也可以用 `--config` 或 `MIDEA_ROUTER_CONFIG` 指定其他 YAML 文件。优先级为：命令行参数 > 环境变量 > `config.yml` > 默认值。
 
-| 命令行参数 | 环境变量 | `router-config.yml` | 默认值 | 说明 |
+| 命令行参数 | 环境变量 | `config.yml` | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| `--config` | `MIDEA_ROUTER_CONFIG` | - | `router-config.yml` | YAML 配置文件路径 |
+| `--config` | `MIDEA_ROUTER_CONFIG` | - | `config.yml` | YAML 配置文件路径 |
 | `--host` | `ROUTER_HOST` | `server.host` | `127.0.0.1` | 监听地址 |
 | `--port` | `ROUTER_PORT` | `server.port` | `8787` | 监听端口 |
 | `--api-url` | `MIDEA_API_URL` | `midea.api_url` | 美的 AIMP DeepSeek URL | 完整上游 `/chat/completions` 地址 |
@@ -194,7 +194,7 @@ claude
 | `--model-map` | `MIDEA_MODEL_MAP` | `midea.model_map` | 无 | 客户端模型名映射；环境变量使用 JSON 对象 |
 | `--log-level` | `ROUTER_LOG_LEVEL` | `logging.level` | `INFO` | 日志级别 |
 
-`router-config.example.yml` 是完整模板；不要提交包含真实凭证的 `router-config.yml`。
+`config.example.yml` 是完整模板；不要提交包含真实凭证的 `config.yml`。
 
 ## 已处理的协议细节
 
@@ -254,7 +254,7 @@ model_reasoning_effort = "low"
 - 网关默认只监听 `127.0.0.1`。监听非回环地址时必须显式设置 `MIDEA_ROUTER_API_KEY`，否则拒绝启动。
 - 美的真实 API Key 只在网关进程中使用，不写入 Codex 配置，也不转发给 Codex/Claude Code。
 - 上游错误信息返回前会移除 API Key；日志不记录请求 Header 和完整请求体。
-- 不要提交 `router-config.yml` 或任何真实凭证；仓库只保留 `router-config.example.yml` 模板。
+- 不要提交 `config.yml` 或任何真实凭证；仓库只保留 `config.example.yml` 模板。
 
 ## 项目结构
 
@@ -262,8 +262,8 @@ model_reasoning_effort = "low"
 - `tests/`：协议转换、配置和 HTTP 网关测试。
 - `start-router.sh` / `stop-router.sh`：环境安装、后台启动和停止脚本。
 - `config.toml`：供手动复制到 `~/.codex/config.toml` 的 Codex 参考配置。
-- `router-config.example.yml`：网关 YAML 配置模板；复制为 `router-config.yml` 后填写本地配置。
-- `router-config.yml`：本地实际配置（已加入 `.gitignore`，不会提交）。
+- `config.example.yml`：网关 YAML 配置模板；复制为 `config.yml` 后填写本地配置。
+- `config.yml`：本地实际配置（已加入 `.gitignore`，不会提交）。
 
 ## 测试
 

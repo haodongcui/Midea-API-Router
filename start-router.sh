@@ -38,7 +38,7 @@ show_help() {
   ./stop-router.sh                  停止当前项目在后台运行的网关
 
 说明:
-  - 默认读取项目根目录 router-config.yml，可用 --config 指定其他 YAML 文件。
+  - 默认读取项目根目录 config.yml，可用 --config 指定其他 YAML 文件。
   - 未找到 uv 时会自动通过 pip 或官方脚本安装。
   - Python 依赖由 uv 安装到项目目录的 .venv。
   - 后台 PID 文件: .midea-router/midea-router.pid
@@ -403,7 +403,7 @@ if [ -n "$running_pid" ]; then
 fi
 
 if ! config_summary=$("$VENV_PYTHON" -m midea_api_router "$@" --check); then
-  die "配置检查失败。请配置 router-config.yml（可从 router-config.example.yml 复制），或设置 MIDEA_API_KEY 和 MIDEA_AIGC_USER。"
+  die "配置检查失败。请配置 config.yml（可从 config.example.yml 复制），或设置 MIDEA_API_KEY 和 MIDEA_AIGC_USER。"
 fi
 
 PORT=$(printf '%s\n' "$config_summary" | "$VENV_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["port"])') \

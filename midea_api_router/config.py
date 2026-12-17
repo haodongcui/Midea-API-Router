@@ -19,7 +19,7 @@ DEFAULT_LOCAL_KEY = "midea-local-router"
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 ALLOWED_REASONING_EFFORTS = {"none", "low", "high", "xhigh", "max"}
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-YAML_CONFIG_FILENAME = "router-config.yml"
+YAML_CONFIG_FILENAME = "config.yml"
 CONFIG_ENV_NAME = "MIDEA_ROUTER_CONFIG"
 SECTION_KEYS = {
     "server": {
@@ -318,7 +318,7 @@ def load_config(values: dict[str, Any] | None = None) -> RouterConfig:
     if not api_key_value:
         raise ConfigError(
             "Missing Midea API key. Set midea.api_key or midea.api_key_file in "
-            "router-config.yml, MIDEA_API_KEY, or --api-key."
+            "config.yml, MIDEA_API_KEY, or --api-key."
         )
 
     aigc_user = _get_value(
@@ -326,7 +326,7 @@ def load_config(values: dict[str, Any] | None = None) -> RouterConfig:
     )
     if not aigc_user:
         raise ConfigError(
-            "Missing Midea account. Set midea.aigc_user in router-config.yml, "
+            "Missing Midea account. Set midea.aigc_user in config.yml, "
             "MIDEA_AIGC_USER, or --aigc-user."
         )
 
@@ -348,7 +348,7 @@ def load_config(values: dict[str, Any] | None = None) -> RouterConfig:
     gateway_api_key = str(gateway_key_value or DEFAULT_LOCAL_KEY)
     if host not in LOOPBACK_HOSTS and not gateway_key_explicit:
         raise ConfigError(
-            "Set server.gateway_key in router-config.yml, MIDEA_ROUTER_API_KEY, "
+            "Set server.gateway_key in config.yml, MIDEA_ROUTER_API_KEY, "
             "or --gateway-key when listening beyond loopback."
         )
 

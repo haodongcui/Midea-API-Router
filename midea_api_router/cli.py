@@ -23,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--config",
-        help="Path to router YAML config (default: router-config.yml)",
+        help="Path to router YAML config (default: config.yml)",
     )
     parser.add_argument("--host", help="Listen address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, help="Listen port (default: 8787)")
@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--aigc-user", help="Midea account for the AIGC-USER header")
     parser.add_argument(
         "--api-key",
-        help="Midea API key (prefer router-config.yml, env, or key file)",
+        help="Midea API key (prefer config.yml, env, or key file)",
     )
     parser.add_argument(
         "--api-key-file", help="File containing the Midea API key or credential JSON"

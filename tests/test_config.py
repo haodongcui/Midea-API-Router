@@ -95,7 +95,7 @@ logging:
 
 
 def test_cli_and_env_override_yaml(monkeypatch, tmp_path):
-    config_file = tmp_path / "router-config.yml"
+    config_file = tmp_path / "config.yml"
     config_file.write_text(
         """
 server:
@@ -125,7 +125,7 @@ midea:
 
 
 def test_default_router_yml_is_loaded(tmp_path):
-    config_file = tmp_path / "router-config.yml"
+    config_file = tmp_path / "config.yml"
     config_file.write_text(
         """
 midea:
@@ -143,7 +143,7 @@ midea:
 
 
 def test_unknown_yaml_key_raises(tmp_path):
-    config_file = tmp_path / "router-config.yml"
+    config_file = tmp_path / "config.yml"
     config_file.write_text("midea:\n  unknown_key: true\n", encoding="utf-8")
 
     with pytest.raises(ConfigError, match="Unknown key"):

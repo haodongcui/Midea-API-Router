@@ -4,5 +4,5 @@ __pycache__/
 .venv/
 .venv.bak.*/
 .midea-router/
-router-config.yml
+config.yml
 *.log
